@@ -1,16 +1,3 @@
-function $$(selector, context = document) {
-  return Array.from(context.querySelectorAll(selector));
-}
-
-// let navLinks = $$("nav a");
-
-// let currentLink = navLinks.find(
-//   (a) => a.host === location.host && a.pathname === location.pathname,
-// );
-
-// currentLink?.classList.add('current');
-
-
 let pages = [
   { url: '', title: 'Home' },
   { url: 'projects/', title: 'Projects' },
@@ -40,7 +27,6 @@ for (let p of pages) {
   let title = p.title;
   // create link and add it to nav
   url = !url.startsWith('http') ? BASE_PATH + url : url;
-  // nav.insertAdjacentHTML('beforeend', `<a href="${url}">${title}</a>`);
   let a = document.createElement('a');
   a.href = url;
   a.textContent = title;
@@ -71,45 +57,17 @@ if (theme !== 'light' && theme !== 'dark') {
     : 'light';
 }
 
-// document.body.insertAdjacentHTML(
-//   'afterbegin',
-//   `
-// 	<label class="color-scheme">
-// 		Theme:
-// 		<select>
-// 			<option value="light dark">Auto🌓</option>
-//       <option value="light">Light🌕</option>
-//       <option value="dark">Dark🌑</option>
-// 		</select>
-// 	</label>`,
-// );
-
-// let select = document.querySelector('select');
-
-// if ("colorScheme" in localStorage) {
-//   document.documentElement.style.setProperty('color-scheme', localStorage.colorScheme);
-//   select.value = localStorage.colorScheme;
-// }
-
-// select.addEventListener('input', function (event) {
-//   console.log('color scheme changed to', event.target.value);
-
-//   document.documentElement.style.setProperty('color-scheme', event.target.value);
-
-//   localStorage.colorScheme = event.target.value;
-// });
-
 function updateTheme() {
   document.documentElement.style.setProperty('color-scheme', theme);
 
   themeButton.textContent = theme === 'dark' ? '☀' : '☾';
-  themeButton.setAttribute(
-    'aria-label',
-    theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-  );
-  themeButton.title = theme === 'dark'
+
+  const label = theme === 'dark'
     ? 'Switch to light mode'
     : 'Switch to dark mode';
+
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
 }
 
 themeButton.addEventListener('click', () => {
@@ -182,11 +140,19 @@ export function renderProjects(projects, containerElement, headingLevel = 'h2') 
     const imageURL = new URL(proj.image, import.meta.url).href;
     
     article.innerHTML = `
-      <${headingLevel}>${proj.title}</${headingLevel}>
-      <p class="project-year">${proj.year}</p>
-      <img src="${imageURL}" alt="${proj.title}">
-      <p>${proj.description}</p>
-      ${proj.url ? `<p><a href="${proj.url}">View project →</a></p>` : ''}
+      <img src="${imageURL}" alt="${proj.title}"
+        class="project-image">
+      <div class="project-content">
+        <p class="project-year">${proj.year}</p>
+        <${headingLevel}>${proj.title}</${headingLevel}>
+        <p class="project-description">${proj.description}</p>
+
+        ${proj.url ? `
+          <a href="${proj.url}" class="project-link">
+            View project →
+          </a>
+        ` : ''}
+      </div>
     `;
 
     containerElement.appendChild(article);
@@ -197,6 +163,6 @@ export function renderProjects(projects, containerElement, headingLevel = 'h2') 
 
 // API stuff
 
-export async function fetchGitHubData(username) {
-  return fetchJSON(`https://api.github.com/users/${username}`);
-}
+// export async function fetchGitHubData(username) {
+//   return fetchJSON(`https://api.github.com/users/${username}`);
+// }

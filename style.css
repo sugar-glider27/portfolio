@@ -30,7 +30,7 @@ body {
   /* Set line height to 1.5 times the font size
      and use the OS’s UI font as the website font
    */
-  font: 100%/1.5 system-ui;
+  font: 106.25%/1.6 system-ui;
   /* background-color: lightblue; */
   background-color: light-dark(
     var(--light-background-color),
@@ -161,25 +161,79 @@ form label {
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
-  gap: 1em;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr));
+  gap: 1.5em;
 }
 
 .projects article {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 5;
-  h2 {
-    margin: 0;
-    color: light-dark(
-      var(--light-project-heading-color),
-      var(--dark-project-heading-color)
-    );
-  }
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  border: 1px solid light-dark(
+  rgb(0 0 0 / 12%),
+  rgb(255 255 255 / 12%)
+  );
+
+  border-radius: 0.75em;
+
+  background-color: light-dark(
+    rgb(255 255 255 / 40%),
+    rgb(255 255 255 / 3%)
+  );
+  transition: transform 200ms ease,
+              box-shadow 200ms ease;
 }
 
-.projects article > p {
-  margin-block: 0;
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6em;
+  padding: 1em;
+}
+
+.project-content h2,
+.project-content h3 {
+  margin: 0;
+  color: light-dark(
+    var(--light-project-heading-color),
+    var(--dark-project-heading-color)
+  );
+}
+
+.project-description {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.project-link {
+  margin-top: auto;
+  padding-top: 0.5em;
+  text-decoration: none;
+  font-weight: 500;
+
+  color: light-dark(
+    var(--light-project-heading-color),
+    var(--dark-project-heading-color)
+  );
+}
+
+.projects article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+}
+
+.project-link:hover {
+  text-decoration: underline;
 }
 
 .project-year {
@@ -262,18 +316,9 @@ h1, h2, h3, h4, h5, h6 {
   margin-block: 0.3em;
 }
 
-
-.color-scheme {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 80%;
-}
-
-#profile-stats dl {
+/* #profile-stats dl {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  /* gap: 2rem; */
 }
 
 #profile-stats dt {
@@ -294,7 +339,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-size: 2rem;
   font-weight: 300;
-}
+} */
 
 .home-heading {
   color: light-dark(
@@ -302,7 +347,7 @@ h1, h2, h3, h4, h5, h6 {
     var(--dark-section-heading-color)
   );
   font-size: 2rem;
-}
+} 
 
 
 #projects-pie-plot {
@@ -347,6 +392,7 @@ h1, h2, h3, h4, h5, h6 {
 .searchBar {
   width: 100%;
   margin-block: 1em;
+  box-sizing: border-box;
 }
 
 #projects-pie-plot {
@@ -614,4 +660,103 @@ circle.selected {
   nav a {
     font-size: 0.9em;
   }
+}
+
+.intro {
+  margin-block: 3em;
+}
+
+.intro h1 {
+  margin-block: 0 0.2em;
+}
+
+.intro-subtitle {
+  font-size: 1.4em;
+  font-weight: 500;
+  margin-block: 0;
+  color: light-dark(
+    var(--light-section-heading-color),
+    var(--dark-section-heading-color)
+  );
+}
+
+.intro > p {
+  max-width: 65ch;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 1.5em;
+}
+
+.intro-links a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.6em 1em;
+  border-radius: 0.4em;
+}
+
+.primary-link {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.secondary-link {
+  color: inherit;
+  border: 1px solid light-dark(
+    var(--light-border-bottom-color),
+    var(--dark-border-bottom-color)
+  );
+}
+
+.intro-links a:hover {
+  opacity: 0.8;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+}
+
+.photo-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.6em;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 3em;
+  margin-bottom: 1em;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.view-all {
+  text-decoration: none;
+  font-size: 0.95em;
+  font-weight: 500;
+  white-space: nowrap;
+  color: light-dark(
+    var(--light-section-heading-color),
+    var(--dark-section-heading-color)
+  );
+}
+
+.view-all:hover {
+  text-decoration: underline;
+}
+
+.featured-projects,
+.personal {
+  margin-block: 3em;
 }

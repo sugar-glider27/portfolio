@@ -16,12 +16,5 @@
     "image": "https://vis-society.github.io/labs/2/images/empty.svg",
     "description": "Built a diabetes progression prediction model from scratch using linear and ridge regression. Implemented gradient descent, engineered and evaluated nonlinear features, standardized data, and tuned regularization to improve predictive performance.",
     "year": 2026
-  },
-  {
-    "title": "Bikewatching",
-    "image": "images/bike-map.png",
-    "description": "An interactive map of Boston and Cambridge bike lanes and Bluebikes stations. Filter rides by time of day to explore traffic volume and the balance between arrivals and departures.",
-    "year": 2026,
-    "url": "https://sugar-glider27.github.io/bike-map/"
   }
 ]

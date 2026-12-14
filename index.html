@@ -9,16 +9,39 @@
     <script src="index.js" type="module" defer></script>
 </head>
 <body>
-    <h1>Hi, I'm Marta!</h1>
-    <p>I'm a third-year student studying Applied Mathematics and Data Science at UC San Diego. My interests include mathematical modeling, statistical learning, optimization, and data analytics.</p>
-    <img src="images/kangaroo.JPG" alt="A kangaroo at San Diego Zoo Safari Park" width="225">
-    <img src="images/mybunny.JPG" alt="My little bunny" width="225">
-    <img src="images/lajollacove.JPG" alt="La Jolla Cove view with seals and sea lions" width="400">
+    <section class="intro">
+        <h1>Hi, I'm Marta!</h1>
+        <p>
+            I'm a third-year student studying Applied Mathematics and Data Science
+            at UC San Diego. My interests include mathematical modeling, statistical
+            learning, optimization, and computational methods. I enjoy working with
+            data and finding creative ways to solve problems.
+        </p>
+    </section>
     
-    <h2 class="home-heading latest-projects-heading">Latest Projects</h2>
-    <div class="projects"></div>
+    <section class="featured-projects">
+        <div class="section-header">
+            <h2 class="home-heading">Featured Projects</h2>
+            <a href="projects/" class="view-all">View all →</a>
+        </div>
+        
+        <div class="projects"></div>
+    </section>
 
-    <h2 class="home-heading">My GitHub Stats</h2>
-    <div id="profile-stats"></div>
+    <section class="personal">
+        <h2 class="home-heading">Beyond Academics</h2>
+        <p>
+            Outside of university, I enjoy aerial sports, spending time with
+            animals, and exploring new places.
+        </p>
+        <div class="photo-gallery">
+            <img src="images/kangaroo.JPG" alt="A kangaroo at San Diego Zoo Safari Park">
+            <img src="images/mybunny.JPG" alt="My little bunny">
+            <img src="images/lajollacove.JPG" alt="La Jolla Cove">
+        </div>
+    </section>
+
+    <!-- <h2 class="home-heading">My GitHub Stats</h2> -->
+    <!-- <div id="profile-stats"></div> -->
 </body>
 </html>

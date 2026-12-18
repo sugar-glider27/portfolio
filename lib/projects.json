@@ -1,7 +1,7 @@
 [
   {
     "title": "Beyond the Average",
-    "image": "../images/beyond-the-average.jpeg",
+    "image": "./images/beyond-the-average.jpeg",
     "description": "An interactive exploration of why global average warming tells only part of the story. Using CMIP6 climate projections, the project reveals how warming varies across regions and seasons, highlighting the uneven impacts of climate change.",
     "year": 2026,
     "url": "https://sugar-glider27.github.io/seasons/",
@@ -19,7 +19,7 @@
   },
   {
     "title": "Promotion Paradox",
-    "image": "../images/promotion-paradox.jpeg",
+    "image": "./images/promotion-paradox.jpeg",
     "description": "An exploration of how data selection and visual design can shape interpretation. Using NYPD misconduct allegation data, the project presents two opposing perspectives on the relationship between officer rank and allegation substantiation rates, demonstrating how different population choices can lead to contrasting conclusions.",
     "year": 2026,
     "url": "https://sugar-glider27.github.io/promotion-paradox/",

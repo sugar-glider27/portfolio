@@ -1,20 +1,37 @@
 [
   {
+    "title": "Beyond the Average",
+    "image": "../images/beyond-the-average.jpeg",
+    "description": "An interactive exploration of why global average warming tells only part of the story. Using CMIP6 climate projections, the project reveals how warming varies across regions and seasons, highlighting the uneven impacts of climate change.",
+    "year": 2026,
+    "url": "https://sugar-glider27.github.io/seasons/",
+    "category": "Data Visualization",
+    "tags": ["D3.js", "JavaScript", "Data Storytelling"]
+  },
+  {
     "title": "Predicting Business Closures in Hawaii",
     "image": "https://vis-society.github.io/labs/2/images/empty.svg",
     "description": "An analysis of Google Maps business and review data using data cleaning, feature engineering, hypothesis testing, and machine learning to investigate factors associated with permanent business closures.",
-    "year": 2026
+    "year": 2026,
+    "url": "https://sugar-glider27.github.io/hawaii-google-maps-analysis/",
+    "category": "Machine Learning",
+    "tags": ["Python", "pandas", "scikit-learn", "Random Forest", "Hypothesis Testing"]
   },
   {
     "title": "Promotion Paradox",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "An interactive data visualization exploring the relationship between NYPD officer rank and allegation substantiation rates, demonstrating how different population choices can lead to contrasting conclusions.",
-    "year": 2026
+    "image": "../images/promotion-paradox.jpeg",
+    "description": "An exploration of how data selection and visual design can shape interpretation. Using NYPD misconduct allegation data, the project presents two opposing perspectives on the relationship between officer rank and allegation substantiation rates, demonstrating how different population choices can lead to contrasting conclusions.",
+    "year": 2026,
+    "url": "https://sugar-glider27.github.io/promotion-paradox/",
+    "category": "Data Visualization",
+    "tags": ["JavaScript", "pandas", "Persuasive Design", "D3.js"]
   },
   {
     "title": "Diabetes Regression From Scratch",
     "image": "https://vis-society.github.io/labs/2/images/empty.svg",
     "description": "Built a diabetes progression prediction model from scratch using linear and ridge regression. Implemented gradient descent, engineered and evaluated nonlinear features, standardized data, and tuned regularization to improve predictive performance.",
-    "year": 2026
+    "year": 2026,
+    "category": "Machine Learning",
+    "tags": ["Python", "Linear Regression", "Ridge Regression", "Gradient Descent"]
   }
 ]

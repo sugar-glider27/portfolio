@@ -101,6 +101,7 @@ nav a:hover {
   cursor: pointer;
   padding: 0;
   line-height: 1;
+  transform: translateY(-2px);
 }
 
 .theme-toggle:hover {
@@ -183,7 +184,7 @@ form label {
 .project-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -222,6 +223,25 @@ form label {
   );
 }
 
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.project-category {
+  font-size: 0.7em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  color: light-dark(
+    var(--light-project-heading-color),
+    var(--dark-project-heading-color)
+  );
+}
+
 .projects article:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
@@ -239,6 +259,31 @@ form label {
       var(--light-project-heading-color),
       var(--dark-project-heading-color)
   );
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: auto;
+  padding-top: 0.5em;
+}
+
+.project-tag {
+  font-size: 0.75em;
+  font-weight: 500;
+  padding: 0.2em 0.6em;
+  border-radius: 0.35em;
+
+  background-color: light-dark(
+    rgb(0 0 0 / 5%),
+    rgb(255 255 255 / 7%)
+  );
+
+  color: inherit;
+}
+
+.project-tags + .project-link {
+  margin-top: 0;
 }
 
 .latest-projects-heading {
@@ -695,4 +740,96 @@ circle.selected {
 .featured-projects,
 .personal {
   margin-block: 3em;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  max-width: 65ch;
+  margin-block: 2em;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 1.3em;
+
+  text-decoration: none;
+  color: inherit;
+
+  border: 1px solid light-dark(
+    rgb(0 0 0 / 12%),
+    rgb(255 255 255 / 12%)
+  );
+
+  border-radius: 0.75em;
+
+  background-color: light-dark(
+    rgb(255 255 255 / 40%),
+    rgb(255 255 255 / 3%)
+  );
+
+  transition: transform 200ms ease,
+              box-shadow 200ms ease,
+              border-color 200ms ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+  border-color: var(--color-accent);
+}
+
+.contact-icon {
+  width: 1.8em;
+  height: 1.8em;
+  padding: 0.75em;
+  flex-shrink: 0;
+  border-radius: 0.5em;
+
+  background-color: light-dark(
+    rgb(0 0 0 / 5%),
+    rgb(255 255 255 / 7%)
+  );
+
+  color: light-dark(
+    var(--light-section-heading-color),
+    var(--dark-section-heading-color)
+  );
+}
+
+.contact-content {
+  flex: 1;
+}
+
+.contact-content h2 {
+  margin: 0 0 0.25em;
+  font-size: 1.4em;
+  color: light-dark(
+    var(--light-heading-color),
+    var(--dark-heading-color)
+  );
+}
+
+.contact-content p {
+  margin: 0;
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+
+.contact-arrow {
+  font-size: 1.5em;
+  opacity: 0.6;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.contact-card:hover .contact-arrow {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+
+.linkedin-icon {
+  font-weight: 700;
 }

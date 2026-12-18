@@ -78,25 +78,35 @@ themeButton.addEventListener('click', () => {
 
 updateTheme();
 
+// Contact email
+const emailLink = document.querySelector('#email-link');
 
-let form = document.querySelector('form');
-form?.addEventListener('submit', function (event) {
-  event.preventDefault();
+if (emailLink) {
+  const username = 'martanycsd';
+  const domain = 'gmail.com';
 
-  let url = form.action + "?";
-
-  let data = new FormData(form);
-
-  for (let [name, value] of data) {
-    console.log(name, encodeURIComponent(value));
-    url += name + "=" + encodeURIComponent(value) + "&";
-  }
-
-  location.href = url;
-});
+  emailLink.href = `mailto:${username}@${domain}`;
+}
 
 
-// Projects page (lab04)
+// let form = document.querySelector('form');
+// form?.addEventListener('submit', function (event) {
+//   event.preventDefault();
+
+//   let url = form.action + "?";
+
+//   let data = new FormData(form);
+
+//   for (let [name, value] of data) {
+//     console.log(name, encodeURIComponent(value));
+//     url += name + "=" + encodeURIComponent(value) + "&";
+//   }
+
+//   location.href = url;
+// });
+
+
+// Projects page
 
 export async function fetchJSON(url) {
   try {
@@ -143,9 +153,21 @@ export function renderProjects(projects, containerElement, headingLevel = 'h2') 
       <img src="${imageURL}" alt="${proj.title}"
         class="project-image">
       <div class="project-content">
-        <p class="project-year">${proj.year}</p>
+        <div class="project-meta">
+          <span class="project-category">${proj.category ?? ''}</span>
+          <span class="project-year">${proj.year}</span>
+        </div>
+
         <${headingLevel}>${proj.title}</${headingLevel}>
         <p class="project-description">${proj.description}</p>
+
+        ${proj.tags?.length ? `
+          <div class="project-tags">
+            ${proj.tags.map(tag => `
+              <span class="project-tag">${tag}</span>
+            `).join('')}
+          </div>
+        ` : ''}
 
         ${proj.url ? `
           <a href="${proj.url}" class="project-link">
